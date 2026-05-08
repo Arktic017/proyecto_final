@@ -1,0 +1,42 @@
+{
+  "name": "simec-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dashboard de administración y métricas para el chatbot WhatsApp de SIMEC",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:setup": "psql $DATABASE_URL < database/schema.sql && psql $DATABASE_URL < database/seed.sql",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "next-auth": "^4.24.7",
+    "pg": "^8.12.0",
+    "bcryptjs": "^2.4.3",
+    "recharts": "^2.12.7",
+    "lucide-react": "^0.408.0",
+    "date-fns": "^3.6.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.4.0",
+    "zod": "^3.23.8",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/pg": "^8.11.6",
+    "@types/bcryptjs": "^2.4.6",
+    "typescript": "^5.5.3",
+    "tailwindcss": "^3.4.6",
+    "postcss": "^8.4.39",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.5"
+  }
+}
