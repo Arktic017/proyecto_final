@@ -1,27 +1,52 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { Settings } from "lucide-react";
+import { SettingEditor } from "@/components/settings/SettingEditor";
+import {
+  SETTINGS_META,
+  CATEGORY_LABELS,
+  type SettingMeta,
+} from "@/components/settings/settings-meta";
+import { ShieldAlert } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-interface Setting {
-  key: string;
-  value: unknown;
-  description: string | null;
+interface SettingRow {
+  key:        string;
+  value:      unknown;
   updated_at: string;
 }
 
-async function getSettings() {
-  const { rows } = await query<Setting>(
-    "SELECT key, value, description, updated_at FROM settings ORDER BY key"
+async function getSettings(): Promise<SettingRow[]> {
+  const { rows } = await query<SettingRow>(
+    "SELECT key, value, updated_at FROM settings ORDER BY key"
   );
   return rows;
 }
 
 export default async function SettingsPage() {
+  const session = await getServerSession(authOptions);
+  const role = (session?.user as { role?: string })?.role ?? "viewer";
+  const canEdit = role === "admin";
+
   const settings = await getSettings();
 
+  // Agrupar por categoría según el metadata
+  const grouped = new Map<SettingMeta["category"], Array<{ meta: SettingMeta; row: SettingRow }>>();
+  const orphans: SettingRow[] = [];
+
+  for (const row of settings) {
+    const meta = SETTINGS_META[row.key];
+    if (!meta) {
+      orphans.push(row);
+      continue;
+    }
+    if (!grouped.has(meta.category)) grouped.set(meta.category, []);
+    grouped.get(meta.category)!.push({ meta, row });
+  }
+
   return (
-    <div className="p-8 max-w-5xl mx-auto">
+    <div className="p-8 max-w-4xl mx-auto">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold text-slate-900">Configuración</h1>
         <p className="text-sm text-slate-500 mt-1">
@@ -29,32 +54,59 @@ export default async function SettingsPage() {
         </p>
       </header>
 
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100">
-        {settings.map((s) => (
-          <div key={s.key} className="p-5">
-            <div className="flex items-start gap-3 mb-2">
-              <Settings className="w-4 h-4 text-slate-400 mt-0.5" />
-              <div className="flex-1">
-                <h3 className="font-medium text-slate-900 text-sm font-mono">{s.key}</h3>
-                {s.description && (
-                  <p className="text-xs text-slate-500 mt-0.5">{s.description}</p>
-                )}
-              </div>
-            </div>
-            <pre className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-700 overflow-x-auto">
-              {JSON.stringify(s.value, null, 2)}
-            </pre>
+      {!canEdit && (
+        <div className="mb-6 flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <ShieldAlert className="w-4 h-4 text-amber-700 mt-0.5 shrink-0" />
+          <div className="text-sm text-amber-900">
+            Estás viendo la configuración en modo solo lectura. Para editar
+            estos valores necesitas el rol <strong>admin</strong>.
           </div>
-        ))}
-      </div>
+        </div>
+      )}
 
-      <div className="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-5">
-        <h3 className="text-sm font-semibold text-amber-900 mb-1">📝 Por implementar</h3>
-        <p className="text-sm text-amber-800">
-          Editor inline para cada setting con validación según su tipo (string, JSON,
-          horarios), confirmación, y registro en <code className="font-mono">audit_log</code>.
-        </p>
-      </div>
+      {/* Settings agrupados por categoría */}
+      {Array.from(grouped.entries()).map(([category, items]) => (
+        <section key={category} className="mb-8">
+          <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">
+            {CATEGORY_LABELS[category]}
+          </h2>
+          <div className="space-y-3">
+            {items.map(({ meta, row }) => (
+              <SettingEditor
+                key={meta.key}
+                meta={meta}
+                initialValue={row.value}
+                canEdit={canEdit}
+                updatedAt={row.updated_at}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {/* Settings sin metadata (por compatibilidad futura) */}
+      {orphans.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">
+            Otros parámetros
+          </h2>
+          <div className="space-y-3">
+            {orphans.map((row) => (
+              <div
+                key={row.key}
+                className="bg-white border border-slate-200 rounded-xl p-5"
+              >
+                <h3 className="font-mono text-sm font-medium text-slate-900 mb-2">
+                  {row.key}
+                </h3>
+                <pre className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-700 overflow-x-auto">
+                  {JSON.stringify(row.value, null, 2)}
+                </pre>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
