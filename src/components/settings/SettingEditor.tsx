@@ -161,8 +161,8 @@ export function SettingEditor({
         </div>
         {meta.help && (
           <div className="group relative shrink-0">
-            <HelpCircle className="w-4 h-4 text-slate-400" />
-            <div className="absolute right-0 top-6 w-64 p-2.5 bg-slate-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition pointer-events-none z-10">
+            <HelpCircle className="w-4 h-4 text-slate-400 group-hover:text-navy-600 transition" />
+            <div className="absolute right-0 top-6 w-64 p-2.5 bg-navy-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition pointer-events-none z-10">
               {meta.help}
             </div>
           </div>

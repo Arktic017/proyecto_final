@@ -16,7 +16,6 @@ import {
 } from "@/lib/utils";
 import type { DashboardKPIs, MessagesPerDay } from "@/types";
 
-// Forzar render dinámico (consulta BD en cada request)
 export const dynamic = "force-dynamic";
 
 async function getDashboardData() {
@@ -52,7 +51,6 @@ export default async function DashboardHomePage() {
         </p>
       </header>
 
-      {/* KPIs */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <KPICard
           label="Conversaciones activas"
@@ -80,7 +78,7 @@ export default async function DashboardHomePage() {
           value={formatUSD(Number(kpis.cost_usd_7d))}
           hint={`${formatNumber(Number(kpis.tokens_7d))} tokens`}
           icon={DollarSign}
-          accent="brand"
+          accent="navy"
         />
       </section>
 
@@ -97,24 +95,21 @@ export default async function DashboardHomePage() {
           value={formatNumber(kpis.in_human_takeover)}
           hint="Conversaciones activas"
           icon={UserCheck}
-          accent="rose"
+          accent="amber"
         />
       </section>
 
-      {/* Gráfica */}
       <section className="grid grid-cols-1 gap-6">
         <MessagesChart data={messagesPerDay} />
       </section>
 
-      {/* Estado de pendientes */}
       <section className="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-5">
         <h3 className="text-sm font-semibold text-amber-900 mb-1">
           🚧 Módulos pendientes
         </h3>
         <p className="text-sm text-amber-800">
-          Las páginas de <strong>Conversaciones</strong>, <strong>Leads</strong>,{" "}
-          <strong>Conocimiento</strong> y <strong>Configuración</strong> tienen el esqueleto
-          listo. Implementa cada una como parte del desarrollo iterativo de tu trabajo
+          Las páginas de <strong>Leads</strong> y demás módulos en construcción
+          se completan como parte del desarrollo iterativo de tu trabajo
           recepcional.
         </p>
       </section>

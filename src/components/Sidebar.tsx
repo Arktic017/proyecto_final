@@ -30,20 +30,18 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-60 shrink-0 bg-white border-r border-slate-200 flex flex-col h-screen sticky top-0">
+    <aside className="w-60 shrink-0 bg-white border-r border-slate-200 flex flex-col h-full">
       <div className="px-5 py-5 border-b border-slate-200">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-brand-600 text-white text-sm font-bold flex items-center justify-center">
-            S
-          </div>
-          <div>
-            <div className="text-sm font-semibold text-slate-900 leading-tight">SIMEC</div>
-            <div className="text-[11px] text-slate-500 leading-tight">Dashboard</div>
-          </div>
+          <img src="/logo.png" alt="SIMEC" className="w-9 h-9 object-contain shrink-0" />
+          <span>
+            <span className="block text-sm font-semibold text-slate-900 leading-tight">SIMEC</span>
+            <span className="block text-[11px] text-slate-500 leading-tight">Dashboard</span>
+          </span>
         </Link>
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-0.5">
+      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
         {navItems.map((item) => {
           const active =
             item.href === "/dashboard"
@@ -68,7 +66,7 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
         })}
       </nav>
 
-      <div className="px-3 pb-4 pt-2 border-t border-slate-200">
+      <div className="px-3 pb-4 pt-2 border-t border-slate-200 shrink-0">
         <div className="px-3 py-2 mb-1">
           <div className="text-sm font-medium text-slate-900 truncate">{userName}</div>
           <div className="text-xs text-slate-500 capitalize">{userRole}</div>

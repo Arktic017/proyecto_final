@@ -14,12 +14,12 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex h-screen overflow-hidden">
       <Sidebar
         userName={session.user.name ?? "Usuario"}
         userRole={(session.user as { role?: string }).role ?? "viewer"}
       />
-      <main className="flex-1 min-w-0">{children}</main>
+      <main className="flex-1 min-w-0 h-full overflow-y-auto">{children}</main>
     </div>
   );
 }

@@ -7,14 +7,14 @@ interface KPICardProps {
   hint?: string;
   trend?: { value: number; positive: boolean };
   icon?: LucideIcon;
-  accent?: "brand" | "emerald" | "amber" | "rose";
+  accent?: "brand" | "navy" | "emerald" | "amber";
 }
 
 const accentStyles: Record<NonNullable<KPICardProps["accent"]>, string> = {
   brand:   "bg-brand-50 text-brand-600",
+  navy:    "bg-navy-50 text-navy-600",
   emerald: "bg-emerald-50 text-emerald-600",
   amber:   "bg-amber-50 text-amber-600",
-  rose:    "bg-rose-50 text-rose-600",
 };
 
 export function KPICard({

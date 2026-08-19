@@ -44,3 +44,13 @@ a {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+@keyframes signal-pulse {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-signal {
+  background-size: 200% 100%;
+  animation: signal-pulse 3s ease-in-out infinite;
+}

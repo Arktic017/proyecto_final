@@ -10,7 +10,7 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
-import { format, parseISO } from "date-fns";
+import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import type { MessagesPerDay } from "@/types";
 
@@ -20,7 +20,7 @@ interface MessagesChartProps {
 
 export function MessagesChart({ data }: MessagesChartProps) {
   const chartData = data.map((d) => ({
-    day: format(new Date(d.day), "d MMM", { locale: es }),
+    day:       format(new Date(d.day), "d MMM", { locale: es }),
     Entrantes: d.inbound_count,
     Salientes: d.outbound_count,
   }));
@@ -36,12 +36,12 @@ export function MessagesChart({ data }: MessagesChartProps) {
           <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
             <defs>
               <linearGradient id="inGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="#3a68f5" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#3a68f5" stopOpacity={0} />
+                <stop offset="0%"   stopColor="#F25A5F" stopOpacity={0.45} />
+                <stop offset="100%" stopColor="#F25A5F" stopOpacity={0.02} />
               </linearGradient>
               <linearGradient id="outGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"   stopColor="#10b981" stopOpacity={0.35} />
-                <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
+                <stop offset="0%"   stopColor="#6065D2" stopOpacity={0.45} />
+                <stop offset="100%" stopColor="#6065D2" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
@@ -56,8 +56,8 @@ export function MessagesChart({ data }: MessagesChartProps) {
               }}
             />
             <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Area type="monotone" dataKey="Entrantes" stroke="#3a68f5" strokeWidth={2} fill="url(#inGrad)" />
-            <Area type="monotone" dataKey="Salientes" stroke="#10b981" strokeWidth={2} fill="url(#outGrad)" />
+            <Area type="monotone" dataKey="Entrantes" stroke="#EE2B31" strokeWidth={2} fill="url(#inGrad)" />
+            <Area type="monotone" dataKey="Salientes" stroke="#6065D2" strokeWidth={2} fill="url(#outGrad)" />
           </AreaChart>
         </ResponsiveContainer>
       </div>
